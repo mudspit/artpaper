@@ -33,7 +33,7 @@ export function LayerStage({ layers, selectedId, onSelect }: { layers: Layer[]; 
       };
     });
 
-    function onPointerMove(e: PointerEvent) {
+    const onPointerMove = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5; // -0.5..0.5
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -44,9 +44,9 @@ export function LayerStage({ layers, selectedId, onSelect }: { layers: Layer[]; 
         q.x(nx * HOVER_MAX_OFFSET * layer.depth * 2 + layer.offsetX);
         q.y(ny * HOVER_MAX_OFFSET * layer.depth * 2 + layer.offsetY);
       });
-    }
+    };
 
-    function onPointerLeave() {
+    const onPointerLeave = () => {
       layers.forEach((layer) => {
         if (layer.interaction !== "hover-parallax") return;
         const q = quickToRefs.current[layer.id];
@@ -54,7 +54,7 @@ export function LayerStage({ layers, selectedId, onSelect }: { layers: Layer[]; 
         q.x(layer.offsetX);
         q.y(layer.offsetY);
       });
-    }
+    };
 
     container.addEventListener("pointermove", onPointerMove);
     container.addEventListener("pointerleave", onPointerLeave);
