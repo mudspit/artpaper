@@ -6,8 +6,10 @@ import { Stage } from "@/components/Stage";
 import { TemplateGallery } from "@/components/TemplateGallery";
 import { ParamsPanel } from "@/components/ParamsPanel";
 import { UploadControls } from "@/components/UploadControls";
+import { ExportButtons } from "@/components/ExportButtons";
 import { TEMPLATES, getTemplate, type AnimParams } from "@/lib/templates";
 import { playAnimation } from "@/lib/playAnimation";
+import { buildSingleElementExport } from "@/lib/exportCode";
 
 export function SingleElementStudio() {
   const [selectedId, setSelectedId] = useState(TEMPLATES[0].id);
@@ -85,6 +87,8 @@ export function SingleElementStudio() {
             </button>
           </>
         )}
+        <div style={{ flex: 1 }} />
+        <ExportButtons name={selectedTemplate.id} getFiles={() => buildSingleElementExport(selectedTemplate, params, imageUrl)} />
       </div>
       <div style={{ flex: 1, display: "flex", minHeight: 0 }}>
         <TemplateGallery selectedId={selectedId} onSelect={handleSelectTemplate} />

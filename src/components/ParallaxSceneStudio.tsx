@@ -4,8 +4,10 @@ import { useState } from "react";
 import { SceneGallery } from "@/components/SceneGallery";
 import { LayerStage } from "@/components/LayerStage";
 import { LayersPanel } from "@/components/LayersPanel";
+import { ExportButtons } from "@/components/ExportButtons";
 import { getSceneTemplate, SCENE_TEMPLATES } from "@/lib/sceneTemplates";
 import { makeLayer, type Layer } from "@/lib/layerTypes";
+import { buildSceneExport } from "@/lib/exportCode";
 
 export function ParallaxSceneStudio() {
   const [sceneId, setSceneId] = useState(SCENE_TEMPLATES[0].id);
@@ -37,10 +39,15 @@ export function ParallaxSceneStudio() {
   }
 
   return (
-    <div style={{ flex: 1, display: "flex", minHeight: 0 }}>
-      <SceneGallery selectedId={sceneId} onSelect={handleSelectScene} />
-      <LayerStage layers={layers} selectedId={selectedLayerId} onSelect={setSelectedLayerId} />
-      <LayersPanel layers={layers} selectedId={selectedLayerId} onSelect={setSelectedLayerId} onUpdate={updateLayer} onRemove={removeLayer} onAdd={addLayer} />
+    <div style={{ flex: 1, display: "flex", flexDirection: "column", minHeight: 0 }}>
+      <div style={{ height: 44, borderBottom: "1px solid #e5e7eb", display: "flex", alignItems: "center", justifyContent: "flex-end", padding: "0 14px" }}>
+        <ExportButtons name={sceneId} getFiles={() => buildSceneExport(layers)} />
+      </div>
+      <div style={{ flex: 1, display: "flex", minHeight: 0 }}>
+        <SceneGallery selectedId={sceneId} onSelect={handleSelectScene} />
+        <LayerStage layers={layers} selectedId={selectedLayerId} onSelect={setSelectedLayerId} />
+        <LayersPanel layers={layers} selectedId={selectedLayerId} onSelect={setSelectedLayerId} onUpdate={updateLayer} onRemove={removeLayer} onAdd={addLayer} />
+      </div>
     </div>
   );
 }
